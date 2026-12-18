@@ -37,6 +37,23 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const clip = (s, n) => String(s ?? "").slice(0, n);
 const isEmail = (s) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s || "");
 
+// anti-robô: os spammers enviam nomes/textos com letras ao acaso e datas no telefone
+const randomish = (s) => {
+  s = String(s || "").trim();
+  if (s.length < 6 || /\s/.test(s) || /[.@/:]/.test(s)) return false;     // emails, links e textos normais passam
+  const innerCaps = (s.slice(1).match(/[A-Z]/g) || []).length;
+  const hasDigit = /\d/.test(s), hasLetter = /[a-z]/i.test(s);
+  return innerCaps >= 3 || (hasDigit && hasLetter && s.length >= 8) || (s.length >= 25);
+};
+function looksLikeBot(p, fields) {
+  const name = String(p.name || "").trim();
+  if (name && (randomish(name) || /\d/.test(name))) return true;
+  const vals = fields.map(([, v]) => String(v || ""));
+  if (vals.some((v) => /\b(19|20)\d{2}-\d{2}-\d{2}\b/.test(v))) return true;       // "telefone" que é uma data
+  if (vals.filter(randomish).length >= 2) return true;                              // vários campos aleatórios
+  return false;
+}
+
 async function brevo(path, body, key) {
   const r = await fetch("https://api.brevo.com/v3" + path, {
     method: "POST",
@@ -59,7 +76,7 @@ module.exports = async (req, res) => {
   p = p || {};
 
   // anti-spam: campo escondido preenchido ou envio demasiado rápido → fingir sucesso
-  if (p.website || (Number(p.elapsed) > 0 && Number(p.elapsed) < 2500)) return res.status(200).json({ ok: true });
+  if (p.website || !(Number(p.elapsed) >= 2500)) return res.status(200).json({ ok: true });
 
   const cfg = FORMS[p.form];
   if (!cfg) return res.status(400).json({ ok: false, error: "form" });
@@ -73,6 +90,7 @@ module.exports = async (req, res) => {
   const lang = REPLY[p.lang] ? p.lang : "en";
   const name = clip(p.name, 120).trim();
   const fields = Array.isArray(p.fields) ? p.fields.slice(0, 30).map(([k, v]) => [clip(k, 80), clip(v, 4000)]) : [];
+  if (looksLikeBot(p, fields)) { console.log("bot blocked", p.form, clip(p.email, 80)); return res.status(200).json({ ok: true }); }
   const notify = process.env.NOTIFY_EMAIL || "contact@lukaoramas.com";
   const from = process.env.SENDER_EMAIL || "contact@lukaoramas.com";
   const when = new Date().toLocaleString("pt-PT", { timeZone: "Europe/Lisbon" });
