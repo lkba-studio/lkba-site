@@ -215,13 +215,16 @@ def work_section(c, head_tag="h2"):
             f'<div class="g">{work_grid(c)}</div></section>')
 
 def work_full(c):
-    out = ""
-    for p in PROJECTS:
+    cards = ""
+    n = len(PROJECTS)
+    for i, p in enumerate(PROJECTS, 1):
         img = HERO_IMG[p["slug"]]
-        out += (f'<a class="pfull" href="{c.href("work/" + p["slug"])}" data-cursor><picture><source media="(max-aspect-ratio: 1/1)" srcset="{c.a("img/" + p["card"] + ".webp")}"><img src="{c.a("img/" + img + ".webp")}" alt="{H.escape(p["name"])}" {wh(img)} loading="lazy"></picture>'
-                f'<div class="pfull-copy"><span class="ct">{c.tr(p["cat"])}</span><h3>{p["name"]}</h3><span class="go">{x(c, "seeproj")}</span></div></a>')
+        cards += (f'<a class="hcard" href="{c.href("work/" + p["slug"])}" data-cursor>'
+                  f'<div class="hc-img"><picture><source media="(max-width: 759px)" srcset="{c.a("img/" + p["card"] + ".webp")}"><img src="{c.a("img/" + img + ".webp")}" alt="{H.escape(p["name"])}" {wh(img)} loading="lazy"></picture></div>'
+                  f'<div class="hc-meta"><span class="hc-n">{i:02d}</span><h3>{p["name"]}</h3><span class="ct">{c.tr(p["cat"])}</span></div></a>')
     return (f'<section class="work-full" id="work"><div class="g shead"><h2>{c.t("work_h")}</h2><a class="ulink" href="{c.href("work")}">{c.t("all_work")}</a></div>'
-            f'<div class="pfulls">{out}</div></section>')
+            f'<div class="hs"><div class="hs-stick"><div class="hs-track">{cards}</div>'
+            f'<div class="g hs-foot"><span class="hs-count"><b>01</b> / {n:02d}</span><span class="hs-bar"><i></i></span></div></div></div></section>')
 
 def web_block(c):
     feats = "".join(f"<li>{c.tr(f)}</li>" for f in S["web_feats"])
