@@ -20,8 +20,13 @@
 
   /* image reveals */
   var rx=document.querySelectorAll('.rx');
-  if(reduce||!('IntersectionObserver' in window))rx.forEach(function(e){e.classList.add('in')});
-  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});rx.forEach(function(e){io.observe(e)})}
+  if(reduce)rx.forEach(function(e){e.classList.add('in')});
+  else{
+    var rxt=false,rxCheck=function(){rxt=false;var h=innerHeight;rx.forEach(function(e){if(!e.classList.contains('in')){var r=e.getBoundingClientRect();if(r.top<h*.92&&r.bottom>0)e.classList.add('in')}})};
+    var rxReq=function(){if(!rxt){rxt=true;requestAnimationFrame(rxCheck)}};
+    addEventListener('scroll',rxReq,{passive:true});addEventListener('resize',rxReq);addEventListener('load',rxCheck);rxCheck();
+    setTimeout(rxCheck,600);
+  }
 
   /* stacked browser frames: earlier frames recede as the next one arrives */
   var bws=[].slice.call(document.querySelectorAll('.bw'));
