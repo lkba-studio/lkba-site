@@ -120,9 +120,9 @@ header.solid{background:rgba(238,233,224,.94);backdrop-filter:blur(12px);-webkit
 .js .hero.go .hero-sub,.js .hero.go .hidx{opacity:1}
 
 /* statement */
-.stmt .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:48px}
+.stmt .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:clamp(28px,3vw,40px)}
 .stmt .big{grid-column:1/10;font-family:var(--disp);font-weight:300;font-size:clamp(28px,3.1vw,48px);line-height:1.16;letter-spacing:-.015em;text-wrap:pretty}
-.stmt-side{grid-column:8/13;color:var(--stone);max-width:46ch}
+.stmt-side{grid-column:1/8;color:var(--stone);max-width:58ch}
 .stmt-side .ctas{margin-top:32px}
 @media (max-width:900px){.stmt .big,.stmt-side{grid-column:1/-1}}
 
