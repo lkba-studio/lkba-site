@@ -388,28 +388,25 @@ html.lock{overflow:hidden}
 .work-full{padding-bottom:clamp(40px,6vw,80px)}
 .hs{position:relative;--rowh:clamp(180px,calc((100svh - 64px - 260px)/2),400px)}
 .hs-stick{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-top:80px}
-.hs-track{display:flex;flex-direction:column;gap:clamp(18px,2.6vh,30px);padding:0 var(--gutr) 0 var(--gut);will-change:transform;width:max-content}
-.hs-row{display:flex;gap:clamp(16px,2vw,28px)}
-.hs-row:nth-child(2){padding-left:clamp(40px,8vw,140px)}
-.hcard{flex:0 0 auto;display:flex;flex-direction:column;gap:10px;color:inherit;text-decoration:none}
-.hc-img{height:var(--rowh);overflow:hidden;background:var(--linen2)}
-.hc-img img{display:block;height:100%;width:auto;max-width:none;transition:transform 1.2s var(--out)}
+.hs-track{--cg:clamp(16px,2vw,28px);display:grid;grid-template-columns:var(--cols);grid-template-rows:auto auto;grid-auto-flow:column;column-gap:var(--cg);row-gap:clamp(18px,2.6vh,30px);box-sizing:content-box;padding:0 var(--gutr) 0 var(--gut);will-change:transform;width:calc(100% - var(--gut) - var(--gutr));max-width:min(calc(1440px - 2*var(--gut)),calc(var(--rowh)*var(--sum) + (var(--n) - 1)*var(--cg)));margin:0 max(0px,calc((100% - 1440px)/2))}
+.hcard{display:flex;flex-direction:column;gap:10px;color:inherit;text-decoration:none;min-width:0}
+.hc-img{aspect-ratio:var(--r);overflow:hidden;background:var(--linen2)}
+.hc-img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--out)}
 @media (hover:hover){.hcard:hover .hc-img img{transform:scale(1.03)}}
-.hc-meta{display:flex;align-items:baseline;gap:12px;border-top:1px solid currentColor;padding-top:9px;max-width:100%}
+.hc-meta{display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:12px;row-gap:2px;border-top:1px solid currentColor;padding-top:9px;min-width:0}
 .hc-n{font-size:12px;letter-spacing:.08em;opacity:.6}
-.hc-meta h3{font-size:clamp(18px,1.6vw,24px);line-height:1.1;letter-spacing:-.01em;white-space:nowrap}
-.hc-meta .ct{font-size:13px;opacity:.7;margin-left:auto;white-space:nowrap;padding-left:12px}
-.hs .hs-foot{display:flex;align-items:center;width:100%;margin-top:clamp(18px,3vh,32px)}
+.hc-meta h3{font-size:clamp(18px,1.6vw,24px);line-height:1.15;letter-spacing:-.01em;min-width:0}
+.hc-meta .ct{grid-column:2;font-size:13px;opacity:.7}
+.hs .hs-foot{display:none;align-items:center;width:100%;margin-top:clamp(18px,3vh,32px)}
 .hs-bar{flex:1;height:2px;background:rgba(127,127,127,.25);position:relative}
 .hs-bar i{position:absolute;inset:0 auto 0 0;width:100%;background:currentColor;transform-origin:left;transform:scaleX(var(--p,0))}
 @media (max-width:759px){
  .hs{--rowh:52vw}
+ .hs .hs-foot{display:flex}
  .hs-stick{position:static;height:auto;min-height:0;display:block;padding-top:0}
- .hs-track{width:auto;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--gut);padding-bottom:6px;scrollbar-width:none;transform:none!important}
+ .hs-track{grid-template-columns:none;grid-auto-columns:auto;max-width:none;margin:0;width:auto;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--gut);padding-bottom:6px;scrollbar-width:none;transform:none!important}
  .hs-track::-webkit-scrollbar{display:none}
- .hs-row{width:max-content}
- .hs-row:nth-child(2){padding-left:28px}
- .hcard{scroll-snap-align:start}
+ .hcard{scroll-snap-align:start;width:calc(var(--rowh) * var(--r))}
  .hc-meta .ct{display:none}
 }
 @media (prefers-reduced-motion:reduce){.hs-stick{position:static;height:auto;min-height:0}.hs-track{width:auto;overflow-x:auto;transform:none!important}}
@@ -427,3 +424,8 @@ html.lock{overflow:hidden}
 .modal.nl .ccp{color:var(--ink)}.modal.nl .cform{gap:18px}.modal.nl .modal-box{max-height:calc(100dvh - 24px)}
 .modal.nl .ccp{width:100%}
 .tel:has(input.err){border-bottom-color:#a33!important}
+
+.svc-side{position:sticky;top:110px;display:flex;flex-direction:column;gap:22px}
+.svc-fig{margin:18px 0 0;overflow:hidden;background:var(--linen2)}
+.svc-fig img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 50%}
+@media (max-width:759px){.svc-side{position:static}.svc-fig img{aspect-ratio:16/10}}

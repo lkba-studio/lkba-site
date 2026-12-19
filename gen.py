@@ -215,15 +215,20 @@ def work_section(c, head_tag="h2"):
             f'<div class="g">{work_grid(c)}</div></section>')
 
 def work_full(c):
-    rows = ["", ""]
+    cards = ""
+    ar = lambda p: (lambda w, h: w / h)(*IMG_AR.get(HERO_IMG[p["slug"]], (1600, 1066)))
     for i, p in enumerate(PROJECTS, 1):
         img = HERO_IMG[p["slug"]]
-        rows[(i - 1) % 2] += (f'<a class="hcard" href="{c.href("work/" + p["slug"])}" data-cursor>'
+        j = (i - 1) // 2 * 2  # the two projects that share a column
+        pair = PROJECTS[j:j + 2]
+        r = sum(ar(q) for q in pair) / len(pair)
+        cards += (f'<a class="hcard" href="{c.href("work/" + p["slug"])}" style="--r:{r:.3f}" data-cursor>'
                   f'<div class="hc-img"><img src="{c.a("img/" + img + ".webp")}" alt="{H.escape(p["name"])}" {wh(img)} loading="lazy"></div>'
                   f'<div class="hc-meta"><span class="hc-n">{i:02d}</span><h3>{p["name"]}</h3><span class="ct">{c.tr(p["cat"])}</span></div></a>')
-    track = "".join(f'<div class="hs-row">{r}</div>' for r in rows)
+    cols = [sum(ar(q) for q in PROJECTS[k:k + 2]) / len(PROJECTS[k:k + 2]) for k in range(0, len(PROJECTS), 2)]
+    tstyle = f'--cols:{" ".join(f"{v:.3f}fr" for v in cols)};--sum:{sum(cols):.3f};--n:{len(cols)}'
     return (f'<section class="work-full" id="work"><div class="g shead"><h2>{c.t("work_h")}</h2><a class="ulink" href="{c.href("work")}">{c.t("all_work")}</a></div>'
-            f'<div class="hs"><div class="hs-stick"><div class="hs-track">{track}</div>'
+            f'<div class="hs"><div class="hs-stick"><div class="hs-track" style="{tstyle}">{cards}</div>'
             f'<div class="g hs-foot"><span class="hs-bar"><i></i></span></div></div></div></section>')
 
 def web_block(c):
@@ -235,7 +240,8 @@ def web_block(c):
 
 def services_block(c, show_head=True):
     rows = "".join(f'<div class="svc"><h3>{c.tr(n)}</h3><div class="svc-b"><p>{c.tr(d)}</p><ul>{"".join(f"<li>{c.tr(i)}</li>" for i in items)}</ul></div></div>' for n, d, items in SERVICES)
-    hd = f'<div class="side"><h2>{c.t("serv_h")}</h2><p class="lead">{c.t("serv_note")}</p></div>' if show_head else f'<div class="side"><p class="lead">{c.t("serv_note")}</p></div>'
+    fig = f'<figure class="svc-fig"><img src="{c.a("img/lkba-papelaria.webp")}" alt="LKBA stationery" {wh("lkba-papelaria")} loading="lazy"></figure>'
+    hd = (f'<div class="side"><div class="svc-side">' + (f'<h2>{c.t("serv_h")}</h2>' if show_head else '') + f'<p class="lead">{c.t("serv_note")}</p>{fig}</div></div>')
     return f'<section class="svcs-sec"><div class="g split">{hd}<div class="main"><div class="svcs">{rows}</div>{ctas(c, ("", "cta_proposal", c.href("contact"), True))}</div></div></section>'
 
 def quotes_block(c, only=None):
