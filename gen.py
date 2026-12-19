@@ -313,8 +313,28 @@ def form_checkup(c):
 def page_index(c):
     return film(c) + statement(c) + work_full(c) + web_block(c) + services_block(c) + quotes_block(c) + checkup_band(c) + faq_block(c) + contact_band(c)
 
+WORK_ROWS = [("macaffe", "espinho-surfinn"), ("gemelle", "style-vanessa-bresciani"), ("cafe-con-ron", "minuit")]
+
+def work_index(c):
+    by = {p["slug"]: p for p in PROJECTS}
+    n = 0; rows = ""
+    for row in WORK_ROWS:
+        cards = ""
+        for slug in row:
+            p = by[slug]; n += 1
+            img = HERO_IMG[slug]; w, h = IMG_AR.get(img, (1600, 1066)); r = w / h
+            made = " · ".join(c.tr(p["made"]).split(" · ")[:3])
+            cards += (f'<a class="wx" href="{c.href("work/" + slug)}" style="--r:{r:.4f}" data-cursor>'
+                      f'<div class="wx-img rx"><img src="{c.a("img/" + img + ".webp")}" alt="{H.escape(p["name"])}" {wh(img)} loading="lazy"></div>'
+                      f'<div class="wx-cap"><span class="wx-n">{n:02d}</span><div class="wx-t"><h3>{p["name"]}</h3><p>{made}</p></div><span class="wx-c">{c.tr(p["cat"])}</span></div></a>')
+        rows += f'<div class="wx-row">{cards}</div>'
+    return f'<div class="wx-grid">{rows}</div>'
+
 def page_work(c):
-    return pintro(c, c.t("work_h"), c.t("sub")) + f'<section class="work" style="padding-top:0"><div class="g">{work_grid(c)}</div></section>' + contact_band(c)
+    count = {"en": "projects", "pt": "projetos", "es": "proyectos", "fr": "projets", "it": "progetti"}[c.lang]
+    head = (f'<section class="wx-head"><div class="g"><h1>{c.t("work_h")}</h1>'
+            f'<div class="wx-sub"><p class="lead">{c.t("sub")}</p><span class="wx-count">{len(PROJECTS):02d} {count}</span></div></div></section>')
+    return head + f'<section class="work wx-sec"><div class="g">{work_index(c)}</div></section>' + contact_band(c)
 
 def page_project(c, i):
     p = PROJECTS[i]; nxt = PROJECTS[(i + 1) % len(PROJECTS)]

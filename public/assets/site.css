@@ -429,3 +429,28 @@ html.lock{overflow:hidden}
 .svc-fig{margin:18px 0 0;overflow:hidden;background:var(--linen2)}
 .svc-fig img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 50%}
 @media (max-width:759px){.svc-side{position:static}.svc-fig img{aspect-ratio:16/10}}
+
+/* Work page — justified rows, images never cropped */
+.wx-head{padding:clamp(140px,18vw,220px) 0 clamp(40px,5vw,72px)}
+.wx-head h1{font-size:clamp(52px,9vw,148px);line-height:.95;letter-spacing:-.035em;font-weight:300}
+.wx-sub{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:clamp(24px,3vw,40px);padding-top:18px;border-top:1px solid currentColor}
+.wx-sub .lead{margin:0;max-width:46ch}
+.wx-count{font-size:13px;letter-spacing:.08em;white-space:nowrap;opacity:.7}
+.wx-sec{padding-top:0}
+.wx-grid{display:flex;flex-direction:column;gap:clamp(48px,6vw,96px)}
+.wx-row{display:flex;gap:clamp(16px,2vw,32px);align-items:flex-start}
+.wx{flex:var(--r) 1 0;min-width:0;display:flex;flex-direction:column;gap:16px;color:inherit;text-decoration:none}
+.wx-img{aspect-ratio:var(--r);overflow:hidden;background:var(--linen2)}
+.wx-img img{display:block;width:100%;height:100%;object-fit:cover}
+@media (hover:hover){.js .wx:hover .wx-img.in img,.wx:hover .wx-img img{transform:scale(1.03);transition:transform 1.2s var(--out)}.wx:hover h3{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}}
+.wx-cap{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:baseline}
+.wx-n{font-size:12px;letter-spacing:.08em;opacity:.55}
+.wx-t h3{font-size:clamp(22px,2.2vw,32px);line-height:1.1;letter-spacing:-.015em}
+.wx-t p{margin-top:6px;font-size:14px;line-height:1.5;opacity:.65;max-width:52ch}
+.wx-c{font-size:13px;opacity:.7;text-align:right;white-space:nowrap}
+@media (max-width:759px){
+ .wx-row{flex-direction:column;gap:48px}
+ .wx{flex:none;width:100%}
+ .wx-cap{grid-template-columns:auto 1fr}.wx-c{grid-column:2;text-align:left;margin-top:-8px}
+ .wx-sub{flex-direction:column;align-items:flex-start}
+}
